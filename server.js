@@ -21,7 +21,7 @@ const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({limit:'1mb'}));
 app.use(session({ store: new PgSession({ pool, createTableIfMissing: true }), secret: process.env.SESSION_SECRET || 'development-only-change-this', resave:false, saveUninitialized:false, cookie:{httpOnly:true,sameSite:'lax',secure:process.env.NODE_ENV==='production',maxAge:8*60*60*1000} }));
-app.use(express.static(path.join(__dirname,'../public')));
+app.use(express.static(__dirname));
 const norm = s => String(s ?? '').normalize('NFKC').toLocaleLowerCase('en-IN').replace(/[.,()\-_/\\]/g,' ').replace(/\s+/g,' ').trim();
 const clean = s => String(s ?? '').trim();
 async function init(){ const sql=fs.readFileSync(path.join(__dirname,'schema.sql'),'utf8'); await pool.query(sql); }
